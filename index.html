@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page page--home active" id="homePage">
+    <div class="hero-bg"></div>
+    <div class="clouds" aria-hidden="true">
+      <div class="cloud cloud--one"></div>
+      <div class="cloud cloud--two"></div>
+      <div class="cloud cloud--three"></div>
+    </div>
+    <main class="home-panel">
+      <h1>Flappy Bird</h1>
+      <p class="home-text">Tap, click, or press space to fly through the clouds and beat your best score.</p>
+      <button class="btn btn--primary" id="startButton">Play</button>
+      <div class="home-card">
+        <div class="home-score">
+          <span>Best Score</span>
+          <strong id="bestScoreDisplay">0</strong>
+        </div>
+        <div class="home-difficulty">
+          <span>Select difficulty</span>
+          <div class="difficulty-buttons">
+            <button class="btn difficulty-btn active" data-level="easy">Easy</button>
+            <button class="btn difficulty-btn" data-level="medium">Medium</button>
+            <button class="btn difficulty-btn" data-level="hard">Hard</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="page page--game" id="gamePage">
+    <div class="game-topbar">
+      <div class="score-box">
+        <span>Score</span>
+        <strong id="scoreDisplay">0</strong>
+      </div>
+      <div class="score-box">
+        <span>High</span>
+        <strong id="highScoreDisplay">0</strong>
+      </div>
+      <button class="icon-btn" id="pauseButton" aria-label="Pause game">⏸</button>
+      <button class="icon-btn" id="soundButton" aria-label="Toggle sound">🔊</button>
+    </div>
+    <div class="game-area" id="gameArea">
+      <canvas id="gameCanvas" class="game-canvas" aria-label="Flappy bird game canvas"></canvas>
+      <div class="game-hud">
+        <p class="hint-text">Press space, tap, or click to flap</p>
+      </div>
+      <div class="clouds" aria-hidden="true">
+        <div class="cloud cloud--one"></div>
+        <div class="cloud cloud--two"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page page--overlay" id="gameOverPage">
+    <div class="overlay-card">
+      <h2>Game Over</h2>
+      <p class="overlay-text">You scored <span id="finalScore">0</span> points.</p>
+      <p class="overlay-text">Best score: <strong id="overlayBest">0</strong></p>
+      <div class="overlay-actions">
+        <button class="btn btn--secondary" id="restartButton">Play Again</button>
+        <button class="btn" id="menuButton">Return to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
